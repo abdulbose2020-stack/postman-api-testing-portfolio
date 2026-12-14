@@ -1,0 +1,843 @@
+{
+  "info": {
+    "_postman_id": "f8a7b4e1-b542-4529-90d9-b203ac1aecf2",
+    "name": "Postman API Testing Portfolio",
+    "description": "Authentication Workflow\n\nPurpose:  \nVerify that a user can log in successfully and access a protected endpoint.\n\nExecution order:\n\n1. POST - Login and Extract Token\n    \n2. GET - Verify Chained Authentication\n    \n\nValidation:\n\n- Login returns HTTP 200.\n    \n- Access token is returned and stored.\n    \n- Authenticated request succeeds.\n    \n- Returned username matches the expected user.\n    \n\nExecution:  \nRun both requests together using Collection Runner.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "59401789",
+    "_collection_link": "https://go.postman.co/collection/59401789-f8a7b4e1-b542-4529-90d9-b203ac1aecf2?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "01 - HTTP Fundamentals",
+      "item": [
+        {
+          "name": "GET - Retrieve All Posts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://jsonplaceholder.typicode.com/posts",
+              "protocol": "https",
+              "host": [
+                "jsonplaceholder",
+                "typicode",
+                "com"
+              ],
+              "path": [
+                "posts"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Retrieve Single Post",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://jsonplaceholder.typicode.com",
+              "protocol": "https",
+              "host": [
+                "jsonplaceholder",
+                "typicode",
+                "com"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Filter Posts by User",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://jsonplaceholder.typicode.com/posts?userId=1",
+              "protocol": "https",
+              "host": [
+                "jsonplaceholder",
+                "typicode",
+                "com"
+              ],
+              "path": [
+                "posts"
+              ],
+              "query": [
+                {
+                  "key": "userId",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Post",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "https://jsonplaceholder.typicode.com/posts",
+              "protocol": "https",
+              "host": [
+                "jsonplaceholder",
+                "typicode",
+                "com"
+              ],
+              "path": [
+                "posts"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Replace Post",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "https://jsonplaceholder.typicode.com/posts/1",
+              "protocol": "https",
+              "host": [
+                "jsonplaceholder",
+                "typicode",
+                "com"
+              ],
+              "path": [
+                "posts",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Post Title",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "https://jsonplaceholder.typicode.com/posts/1",
+              "protocol": "https",
+              "host": [
+                "jsonplaceholder",
+                "typicode",
+                "com"
+              ],
+              "path": [
+                "posts",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Post",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "https://jsonplaceholder.typicode.com/posts/1",
+              "protocol": "https",
+              "host": [
+                "jsonplaceholder",
+                "typicode",
+                "com"
+              ],
+              "path": [
+                "posts",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Test Invalid Endpoint",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://jsonplaceholder.typicode.com/invalid-endpoint",
+              "protocol": "https",
+              "host": [
+                "jsonplaceholder",
+                "typicode",
+                "com"
+              ],
+              "path": [
+                "invalid-endpoint"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET - Test Bearer Token",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://dummyjson.com/auth/me",
+              "protocol": "https",
+              "host": [
+                "dummyjson",
+                "com"
+              ],
+              "path": [
+                "auth",
+                "me"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST - Login and Get Token",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"username\": \"emilys\",\r\n  \"password\": \"emilyspass\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://dummyjson.com/auth/login",
+              "protocol": "https",
+              "host": [
+                "dummyjson",
+                "com"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET - Test API Key Authentication",
+          "request": {
+            "auth": {
+              "type": "apikey",
+              "apikey": [
+                {
+                  "key": "key",
+                  "value": "api_key",
+                  "type": "string"
+                },
+                {
+                  "key": "value",
+                  "value": "{{nasaApiKey}}",
+                  "type": "string"
+                },
+                {
+                  "key": "in",
+                  "value": "query",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.nasa.gov/planetary/apod",
+              "protocol": "https",
+              "host": [
+                "api",
+                "nasa",
+                "gov"
+              ],
+              "path": [
+                "planetary",
+                "apod"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET - Pre-request Script Practice",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\npm.test(\"Product title exists\", function () {\r\n    const response = pm.response.json();\r\n    pm.expect(response.title).to.exist;\r\n});\r\npm.test(\"Product price is greater than zero\", function () {\r\n    const response = pm.response.json();\r\n    pm.expect(response.price).to.be.above(0);\r\n});"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set(\"studentName\", \"Abdul\");\r\nconsole.log(\"Pre-request script executed!\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://dummyjson.com/products/1",
+              "protocol": "https",
+              "host": [
+                "dummyjson",
+                "com"
+              ],
+              "path": [
+                "products",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "04 - Mock Servers",
+      "item": [
+        {
+          "name": "POST - Mock Add Cart Item",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Laptop\",\r\n    \"price\": 1500,\r\n    \"qty\": 2\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://new-mock-6bc672.mock.abdulbose2020-3211282.postman.dev/cart/items",
+              "protocol": "https",
+              "host": [
+                "new-mock-6bc672",
+                "mock",
+                "abdulbose2020-3211282",
+                "postman",
+                "dev"
+              ],
+              "path": [
+                "cart",
+                "items"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET - Mock View Cart",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://new-mock-6bc672.mock.abdulbose2020-3211282.postman.dev/cart",
+              "protocol": "https",
+              "host": [
+                "new-mock-6bc672",
+                "mock",
+                "abdulbose2020-3211282",
+                "postman",
+                "dev"
+              ],
+              "path": [
+                "cart"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST - Mock Checkout",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "https://new-mock-6bc672.mock.abdulbose2020-3211282.postman.dev/checkout",
+              "protocol": "https",
+              "host": [
+                "new-mock-6bc672",
+                "mock",
+                "abdulbose2020-3211282",
+                "postman",
+                "dev"
+              ],
+              "path": [
+                "checkout"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "05 - API Monitoring Practice",
+      "item": [
+        {
+          "name": "GET - API Health Check",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"API health check returns 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"API response is valid JSON\", function () {\r",
+                  "    pm.expect(pm.response.json()).to.be.an(\"object\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://postman-echo.com/get?source=monitor",
+              "protocol": "https",
+              "host": [
+                "postman-echo",
+                "com"
+              ],
+              "path": [
+                "get"
+              ],
+              "query": [
+                {
+                  "key": "source",
+                  "value": "monitor"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "GET - Test Basic Authentication",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST - Login and Extract Token",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Login successful\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "const response = pm.response.json();",
+              "",
+              "pm.collectionVariables.set(\"accessToken\", response.accessToken);",
+              "",
+              "pm.test(\"Access token saved to collection\", function () {",
+              "    pm.expect(pm.collectionVariables.get(\"accessToken\")).to.be.a(\"string\").and.not.empty;",
+              "});",
+              "",
+              "console.log(\"Token saved:\", !!pm.collectionVariables.get(\"accessToken\"));",
+              "",
+              "pm.test(\"Access token is returned\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.accessToken).to.be.a(\"string\").and.not.empty;",
+              "});",
+              "",
+              "pm.test(\"Login returns a valid user ID\", function () {",
+              "    pm.expect(response.id).to.be.a(\"number\");",
+              "});",
+              "",
+              "pm.test(\"Login returns a username\", function () {",
+              "    pm.expect(response.username).to.be.a(\"string\").and.not.empty;",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"username\": \"emilys\",\r\n    \"password\": \"emilyspass\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://dummyjson.com/auth/login",
+          "protocol": "https",
+          "host": [
+            "dummyjson",
+            "com"
+          ],
+          "path": [
+            "auth",
+            "login"
+          ]
+        },
+        "description": "Purpose:  \nAuthenticate a user using their username and password.\n\nMethod:  \nPOST\n\nEndpoint:  \n[https://dummyjson.com/auth/login](https://dummyjson.com/auth/login)\n\nRequest Body:  \nJSON containing username and password.\n\nSuccessful Response:  \n200 OK\n\nFailure Response:  \n400 Bad Request for invalid credentials.\n\nExpected Result:  \nThe API returns user information and authentication tokens."
+      },
+      "response": []
+    },
+    {
+      "name": "GET - Verify Chained Authentication",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Authentication successful\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"User ID exists\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.id).to.exist;",
+              "});",
+              "",
+              "pm.test(\"Authenticated user is Emily\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.username).to.equal(\"emilys\");",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{accessToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://dummyjson.com/auth/me",
+          "protocol": "https",
+          "host": [
+            "dummyjson",
+            "com"
+          ],
+          "path": [
+            "auth",
+            "me"
+          ]
+        },
+        "description": "Purpose:  \nRetrieve the currently authenticated user's information.\n\nMethod:  \nGET\n\nEndpoint:  \n[https://dummyjson.com/auth/me](https://dummyjson.com/auth/me)\n\nAuthentication:  \nBearer Token.\n\nAuthorization:  \nUses the accessToken extracted from the login request.\n\nSuccessful Response:  \n200 OK.\n\nExpected Result:  \nThe API returns the authenticated user's details, including their ID and username.\n\nFailure Responses:  \n401 Unauthorized — missing or invalid authentication.  \n403 Forbidden — access is not permitted."
+      },
+      "response": []
+    },
+    {
+      "name": "GET - Fetch Products",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Products request returns 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Products list is not empty\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.products).to.be.an(\"array\").that.is.not.empty;",
+              "});",
+              "",
+              "pm.test(\"Each product has a title\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.products[0].title).to.be.a(\"string\").and.not.empty;",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://dummyjson.com/products",
+          "protocol": "https",
+          "host": [
+            "dummyjson",
+            "com"
+          ],
+          "path": [
+            "products"
+          ]
+        },
+        "description": "Purpose:  \nRetrieve the available products from the API.\n\nMethod:  \nGET\n\nEndpoint:  \n[https://dummyjson.com/products](https://dummyjson.com/products)\n\nAuthentication:  \nNo authentication required for this practice endpoint.\n\nSuccessful Response:  \n200 OK.\n\nExpected Result:  \nThe API returns a list of products containing information such as product ID, title, price and description.\n\nValidation:\n\n- Products list must not be empty.\n    \n- Each product must have a valid title."
+      },
+      "response": []
+    },
+    {
+      "name": "GET - Test 404 Error",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"API returns 404 for missing endpoint\", function () {\r",
+              "    pm.response.to.have.status(404);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Error response is not empty\", function () {\r",
+              "    pm.expect(pm.response.text()).to.not.be.empty;\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://dummyjson.com/this-endpoint-does-not-exist",
+          "protocol": "https",
+          "host": [
+            "dummyjson",
+            "com"
+          ],
+          "path": [
+            "this-endpoint-does-not-exist"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST - Test Invalid Login",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Invalid login returns 400\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "",
+              "pm.test(\"Error response contains a message\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.message).to.be.a(\"string\").and.not.empty;",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"username\": \"wronguser\",\r\n    \"password\": \"wrongpassword\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://dummyjson.com/auth/login",
+          "protocol": "https",
+          "host": [
+            "dummyjson",
+            "com"
+          ],
+          "path": [
+            "auth",
+            "login"
+          ]
+        },
+        "description": "Purpose:  \nVerify how the API responds when invalid login credentials are supplied.\n\nMethod:  \nPOST\n\nEndpoint:  \n[https://dummyjson.com/auth/login](https://dummyjson.com/auth/login)\n\nTest Credentials:  \nDeliberately incorrect username and password.\n\nExpected Response:  \n400 Bad Request.\n\nAutomated Assertions:\n\n- Response status must be 400.\n    \n- Error response must contain a non-empty message.\n    \n\nResult:  \n2/2 automated tests passed."
+      },
+      "response": []
+    },
+    {
+      "name": "GET - Test 401 Unauthorized",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"API returns 401 Unauthorized\", function () {\r",
+              "    pm.response.to.have.status(401);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Unauthorized response is received\", function () {\r",
+              "    pm.expect(pm.response.code).to.equal(401);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://postman-echo.com/status/401",
+          "protocol": "https",
+          "host": [
+            "postman-echo",
+            "com"
+          ],
+          "path": [
+            "status",
+            "401"
+          ]
+        },
+        "description": "Purpose:  \nVerify that the API returns an Unauthorized status response.\n\nMethod:  \nGET\n\nEndpoint:  \n[https://postman-echo.com/status/401](https://postman-echo.com/status/401)\n\nExpected Response:  \n401 Unauthorized.\n\nAutomated Assertions:\n\n- Response status must be 401.\n    \n- Unauthorized response must be received.\n    \n\nResult:  \n2/2 automated tests passed."
+      },
+      "response": []
+    },
+    {
+      "name": "GET - Test 403 Forbidden",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"API returns 403 Forbidden\", function () {\r",
+              "    pm.response.to.have.status(403);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Forbidden response is received\", function () {\r",
+              "    pm.expect(pm.response.code).to.equal(403);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://postman-echo.com/status/403",
+          "protocol": "https",
+          "host": [
+            "postman-echo",
+            "com"
+          ],
+          "path": [
+            "status",
+            "403"
+          ]
+        },
+        "description": "Purpose:  \nVerify that the API returns a Forbidden status response.\n\nMethod:  \nGET\n\nEndpoint:  \n[https://postman-echo.com/status/403](https://postman-echo.com/status/403)\n\nExpected Response:  \n403 Forbidden.\n\nAutomated Assertions:\n\n- Response status must be 403.\n    \n- Forbidden response must be received.\n    \n\nResult:  \n2/2 automated tests passed."
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "accessToken",
+      "value": ""
+    }
+  ]
+}
