@@ -8,29 +8,29 @@ This project demonstrates practical API testing skills through authentication wo
 
 ## Skills Demonstrated
 
-- HTTP methods and status codes
-- Basic Auth, Bearer Token, and API Key authentication
-- Environment and collection variables
-- JavaScript pre-request and post-response scripts
-- Automated assertions
-- Chained requests and dynamic variables
-- Collection Runner
-- Data-driven testing
-- Authentication and error-response testing
-- API documentation
-- Mock servers
-- API monitoring
-- Newman command-line testing
-- Git and GitHub
-- GitHub Actions automation
+* HTTP methods and status codes
+* Basic Auth, Bearer Token, and API Key authentication
+* Environment and collection variables
+* JavaScript pre-request and post-response scripts
+* Automated assertions
+* Chained requests and dynamic variables
+* Collection Runner
+* Data-driven testing
+* Authentication and error-response testing
+* API documentation
+* Mock servers
+* API monitoring
+* Newman command-line testing
+* Git and GitHub
+* GitHub Actions automation
 
 ## Project Structure
 
-- .github/workflows/newman.yml
-- test-data/login-data.json
-- .gitignore
-- Postman API Testing Portfolio.postman_collection.json
-- README.md
+* .github/workflows/newman.yml
+* test-data/login-data.json
+* .gitignore
+* Postman API Testing Portfolio.postman\_collection.json
+* README.md
 
 ## Test Data
 
@@ -54,7 +54,7 @@ npm install -g newman
 
 Run the health-check folder:
 
-newman run "Postman API Testing Portfolio.postman_collection.json" --folder "05 - API Monitoring Practice"
+newman run "Postman API Testing Portfolio.postman\_collection.json" --folder "05 - API Monitoring Practice"
 
 ## Continuous Integration
 
@@ -62,14 +62,14 @@ GitHub Actions automatically executes Newman health-check tests on pushes and pu
 
 ## Tools Used
 
-- Postman
-- Newman
-- JavaScript
-- Node.js
-- Git
-- GitHub
-- GitHub Actions
-- PowerShell
+* Postman
+* Newman
+* JavaScript
+* Node.js
+* Git
+* GitHub
+* GitHub Actions
+* PowerShell
 
 ## Execution Evidence
 
@@ -83,14 +83,7 @@ To demonstrate the ability to design, document, automate, execute, and manage AP
 
 The evidence folder contains screenshots documenting successful execution:
 
-- github-actions-success.png
-- postman-monitor-overview.png
-- newman-cli-success.png
+* github-actions-success.png
+* postman-monitor-overview.png
+* newman-cli-success.png
 
-## Evidence Files
-
-The evidence folder contains screenshots documenting successful execution:
-
-- github-actions-success.png
-- postman-monitor-overview.png
-- newman-cli-success.png

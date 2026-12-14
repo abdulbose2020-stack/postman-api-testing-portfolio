@@ -14,4 +14,5 @@ The Newman API Tests workflow completed successfully on GitHub.
 
 The API health monitor completed its initial execution successfully, with 2 assertions passed and 0 failed.
 
-Screenshots will be added to this folder.
+Screenshots in this folder document successful GitHub Actions, Postman Monitor, and Newman CLI executions.
+
