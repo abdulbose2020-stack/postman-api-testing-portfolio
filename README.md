@@ -27,6 +27,7 @@ This project demonstrates practical API testing skills through authentication wo
 ## Project Structure
 
 * .github/workflows/newman.yml
+* CI regression folder: `06 - CI Regression Suite` in the Postman collection
 * test-data/login-data.json
 * .gitignore
 * Postman API Testing Portfolio.postman\_collection.json
@@ -52,9 +53,13 @@ Install Newman:
 
 npm install -g newman
 
-Run the health-check folder:
+Run the deterministic CI regression folder:
 
-newman run "Postman API Testing Portfolio.postman\_collection.json" --folder "05 - API Monitoring Practice"
+```bash
+newman run "Postman API Testing Portfolio.postman_collection.json" --folder "06 - CI Regression Suite"
+```
+
+The CI regression folder covers single-resource retrieval, filtered lists, create, replace, partial update, delete, and a missing-resource response. JSONPlaceholder simulates write operations; they do not persist server-side.
 
 ## Continuous Integration
 
