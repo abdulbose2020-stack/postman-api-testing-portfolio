@@ -58,7 +58,7 @@ newman run "Postman API Testing Portfolio.postman\_collection.json" --folder "05
 
 ## Continuous Integration
 
-GitHub Actions automatically executes Newman health-check tests on pushes and pull requests targeting main. Manual execution is also supported.
+GitHub Actions automatically executes the `06 - CI Regression Suite` folder on pushes and pull requests targeting `main`. The workflow publishes a JUnit report as an artifact and supports manual execution.
 
 ## Tools Used
 
