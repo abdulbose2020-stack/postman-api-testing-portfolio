@@ -2,6 +2,8 @@
 
 A practical API testing portfolio demonstrating API testing, automation, documentation, and continuous integration using Postman and Newman.
 
+**Author:** Abdullahi Ahmad Bose
+
 ## Project Overview
 
 This project demonstrates practical API testing skills through authentication workflows, automated assertions, test data, mock servers, monitoring, and command-line execution.
@@ -78,7 +80,19 @@ GitHub Actions automatically executes the `06 - CI Regression Suite` folder on p
 
 ## Execution Evidence
 
-The GitHub Actions workflow provides evidence of automated Newman test execution.
+The screenshots below document the API testing workflow across GitHub Actions, Postman monitoring, and local Newman execution.
+
+<p align="center">
+  <img src="evidence/github-actions-success.png" alt="GitHub Actions workflow completed successfully" width="85%" />
+</p>
+
+<p align="center">
+  <img src="evidence/postman-monitor-overview.png" alt="Postman monitor overview" width="85%" />
+</p>
+
+<p align="center">
+  <img src="evidence/newman-cli-success.png" alt="Newman command-line test execution" width="85%" />
+</p>
 
 ## Project Purpose
 
